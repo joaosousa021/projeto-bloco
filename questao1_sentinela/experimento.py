@@ -45,7 +45,7 @@ for p in [0.05, 0.01, 0.001]:
   print("  tempo de insercao:", round(tempo, 2), "s")
   print("  falsos negativos:", falsos_negativos)
   print("  alarmes falsos:", alarmes)
-  print("  taxa observada:", round(taxa, 3), "%")
+  print("  taxa observada:", round(taxa, 2), "%")
   print()
 
 print("Para comparar: so os caracteres dos ids dariam", round(N * 12 / 1024 / 1024, 1), "MB")
