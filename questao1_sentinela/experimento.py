@@ -42,10 +42,10 @@ for p in [0.05, 0.01, 0.001]:
   print("Taxa desejada:", p * 100, "%")
   print("  m =", filtro.m, "bits | k =", filtro.k)
   print("  memoria:", round(filtro.memoria_bytes() / 1024 / 1024, 2), "MB")
-  print("  tempo de insercao:", round(tempo, 2), "s")
+  print("  tempo de insercao:", round(tempo, 1), "s")
   print("  falsos negativos:", falsos_negativos)
   print("  alarmes falsos:", alarmes)
-  print("  taxa observada:", round(taxa, 3), "%")
+  print("  taxa observada:", round(taxa, 2), "%")
   print()
 
 print("Para comparar: so os caracteres dos ids dariam", round(N * 12 / 1024 / 1024, 1), "MB")
