@@ -1,9 +1,9 @@
 from enum import Enum
 class ResultadoVerificacao(Enum):
-    ENCONTRADO,
-    NAO_ENCONTRAO,
-    DISPENSADA
+    ENCONTRADO = "encontrado"
+    NAO_ENCONTRAO = "não encontrado"
+    DISPENSADA = "dispensada"
 
 class Classificacao(Enum):
-    DEFINITIVAMENTE_DESCONHECIDO,
-    POSSIVELMENTE_CONHECIDO
+    DEFINITIVAMENTE_DESCONHECIDO = "definitivamente desconhecido"
+    POSSIVELMENTE_CONHECIDO = "possivelmente conhecido"
