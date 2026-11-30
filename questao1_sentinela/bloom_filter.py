@@ -10,7 +10,7 @@ def calcular_m_k(n, p):
 
 class BloomFilter():
 
-  def __init__(self, n, p):
+  def __init__(self, n=2000000, p=0.01):
     self.n = n
     self.p = p
     self.m, self.k = calcular_m_k(n, p)
