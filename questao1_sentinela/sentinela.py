@@ -3,9 +3,9 @@ import time
 
 from banco import Banco
 from bloom_filter import BloomFilter
-
+from service import Service
 n = 2000000
-p = 0.01
+p = 0.05
 if len(sys.argv) > 1:
     p = float(sys.argv[1])
 if len(sys.argv) > 2:
@@ -13,6 +13,7 @@ if len(sys.argv) > 2:
 
 filtro = BloomFilter(n, p)
 banco = Banco("dados/historico.db")
+service = Service(banco, filtro)
 
 inicio = time.time()
 
@@ -66,3 +67,11 @@ print("alarmes falsos:", alarmes_falsos)
 print("taxa de alarme falso:", round(taxa, 2), "%")
 print("memoria do filtro:", round(filtro.memoria_bytes() / 1024 / 1024, 2), "MB")
 print("tempo:", round(tempo, 1), "s")
+
+print("-|"*50)
+id_busca = "USR-F25FAD37"
+print(f"Consulta única de ID: {id_busca}")
+id_busca, classificacao_id, verificacao_id = service.getByID(id_busca)
+print(id_busca)
+print(f"Classificação: {classificacao_id}")
+print(f"Verificação definitiva: {verificacao_id}")
