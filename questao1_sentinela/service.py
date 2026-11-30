@@ -7,7 +7,6 @@ class Service:
     def __init__(self, banco: Banco, filtro: BloomFilter):
         self.banco = banco
         self.filtro = filtro
-# Método de consulta única
     def getByID(self, id):
         if self.filtro.contains(id):
             classificacao = "POSSIVELMENTE_CONHECIDO"
