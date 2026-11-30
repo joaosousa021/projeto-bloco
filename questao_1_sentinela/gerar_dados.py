@@ -4,7 +4,7 @@ import random
 QTD_HISTORICO = 2000000
 QTD_CONSULTAS = 500000
 PORCENTAGEM_CONHECIDOS = 0.3
-PASTA = "dados"
+PASTA = "questao_1_sentinela/dados"
 
 random.seed(42)
 os.makedirs(PASTA, exist_ok=True)
