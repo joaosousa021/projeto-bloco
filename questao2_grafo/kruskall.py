@@ -63,7 +63,7 @@ class Grafo:
         self.union(pai, rank, x, y)
     return resultado, custo_total, True
 
-  def contains(self, u ,v): # Esse método vai servir para fazer a verificação de duplicatas
+  def contains(self, u ,v): 
     for _, a, b in self.grafo:
       if(a == u and b == v) or (a == v and b == u):
         return True

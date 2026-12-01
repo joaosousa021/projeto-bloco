@@ -13,13 +13,6 @@ for _ in resto:
     if grafo.adicionar_aresta(u, v, w):
         custo_total += w
 
-
-# Bruno no método Adicionar_Aresta você tem que adicionar duas tratativas, caso no rede.txt
-# Tenha em uma linha 6 7 1 e na outrao 6 7 8, a que deve valer é a primeira a ser inserida e também
-# Caso seja inserida uma 7 6 5, a que deve valer é a primeira
-
-# Outra tratativa que tem 
-
 municipios_analisados, conexoes_disponiveis = primeira_linha.split(" ")
 
 arestas_grafo_original = grafo.grafo.copy()
@@ -29,4 +22,4 @@ relatorio = Relatorio(municipios_analisados, conexoes_disponiveis,arestas_mst, c
 
 relatorio.exibir()
 
-grafo.exibir_grafo(arestas_grafo_original, arestas_mst)
+# grafo.exibir_grafo(arestas_grafo_original, arestas_mst)
