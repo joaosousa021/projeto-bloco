@@ -6,7 +6,6 @@ class Grafo:
     self.grafo = []
     self.vertices_map = {}
     self.num_vertices = 0
-    # Fazer um hash map onde a chave é a aresta 
 
   def adicionar_aresta(self, u, v, w):
     if u == v:
