@@ -6,6 +6,7 @@ class Grafo:
     self.grafo = []
     self.vertices_map = {}
     self.num_vertices = 0
+    # Fazer um hash map onde a chave é a aresta 
 
   def adicionar_aresta(self, u, v, w):
     if u == v:
@@ -63,6 +64,7 @@ class Grafo:
         self.union(pai, rank, x, y)
     return resultado, custo_total, True
 
+  # Refazer isso de outra
   def contains(self, u ,v): 
     for _, a, b in self.grafo:
       if(a == u and b == v) or (a == v and b == u):

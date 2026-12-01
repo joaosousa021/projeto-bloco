@@ -22,4 +22,4 @@ relatorio = Relatorio(municipios_analisados, conexoes_disponiveis,arestas_mst, c
 
 relatorio.exibir()
 
-# grafo.exibir_grafo(arestas_grafo_original, arestas_mst)
+grafo.exibir_grafo(arestas_grafo_original, arestas_mst)
