@@ -8,6 +8,10 @@ class Grafo:
     self.num_vertices = 0
 
   def adicionar_aresta(self, u, v, w):
+    if u == v:
+      return False
+    if self.contains(u, v):
+      return False
     if u not in self.vertices_map:
       self.vertices_map[u] = self.num_vertices
       self.num_vertices += 1
@@ -15,6 +19,7 @@ class Grafo:
       self.vertices_map[v] = self.num_vertices
       self.num_vertices += 1
     self.grafo.append([w, u, v])
+    return True
 
   def find(self, pai, i):
     if pai[i] == i:
@@ -56,7 +61,13 @@ class Grafo:
         resultado.append([w, u, v])
         custo_total += w
         self.union(pai, rank, x, y)
-    return resultado, custo_total
+    return resultado, custo_total, True
+
+  def contains(self, u ,v): # Esse método vai servir para fazer a verificação de duplicatas
+    for _, a, b in self.grafo:
+      if(a == u and b == v) or (a == v and b == u):
+        return True
+    return False
 
   def exibir_grafo(self, arestas_grafo, arestas_mst):
     G = nx.Graph()
@@ -82,32 +93,3 @@ class Grafo:
     plt.title("Grafo Original e sua Árvore Geradora Mínima (MST)")
     plt.show()
 
-# # exemplo:
-# g = Grafo()
-# g.adicionar_aresta('A', 'B', 4)
-# g.adicionar_aresta('A', 'I', 4)
-# g.adicionar_aresta('A', 'M', 7)
-# g.adicionar_aresta('B', 'C', 4)
-# g.adicionar_aresta('B', 'L', 6)
-# g.adicionar_aresta('C', 'D', 3)
-# g.adicionar_aresta('C', 'M', 6)
-# g.adicionar_aresta('D', 'E', 1)
-# g.adicionar_aresta('D', 'L', 2)
-# g.adicionar_aresta('E', 'F', 3)
-# g.adicionar_aresta('F', 'J', 2)
-# g.adicionar_aresta('G', 'H', 7)
-# g.adicionar_aresta('G', 'J', 2)
-# g.adicionar_aresta('G', 'M', 5)
-# g.adicionar_aresta('H', 'I', 3)
-# g.adicionar_aresta('I', 'J', 6)
-# g.adicionar_aresta('J', 'L', 4)
-
-# arestas_grafo_original = g.grafo.copy()
-# arestas_mst, custo_total = g.kruskal()
-
-# print("Arestas da Árvore Geradora Mínima (MST): ")
-# for w, u, v in arestas_mst:
-#   print(f"{u} --- {v} (peso: {w})")
-
-# print(f"\nCusto total da MST : {custo_total}")
-# g.exibir_grafo(arestas_grafo_original, arestas_mst)
