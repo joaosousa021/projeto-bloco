@@ -1,10 +1,11 @@
 import os
 import random
+from pathlib import Path
 
 QTD_HISTORICO = 2000000
 QTD_CONSULTAS = 500000
 PORCENTAGEM_CONHECIDOS = 0.3
-PASTA = "questao_1_sentinela/dados"
+PASTA = Path(__file__).parent / "dados"
 
 random.seed(42)
 os.makedirs(PASTA, exist_ok=True)

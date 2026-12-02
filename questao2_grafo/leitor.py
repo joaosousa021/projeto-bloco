@@ -1,7 +1,9 @@
+from pathlib import Path
+
 from kruskall import Grafo
 from relatorio import Relatorio
 
-with open("rede.txt", "r", encoding="utf-8") as arquivo:
+with open(Path(__file__).parent / "rede.txt", "r", encoding="utf-8") as arquivo:
     primeira_linha = arquivo.readline().strip()
     resto = arquivo.readlines()
 
