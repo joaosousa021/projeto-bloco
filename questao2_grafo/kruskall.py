@@ -1,7 +1,7 @@
 import networkx as nx
 import matplotlib.pyplot as plt
 from minheap import MinHeap
-class Kruskall:
+class Grafo:
   def __init__(self, heap: MinHeap, vertices):
     self.heap = heap
     self.vertices_map = {v: i for i, v in enumerate(vertices)}
@@ -59,6 +59,9 @@ class Kruskall:
         self.historico.append((u, v, w, self.num_vertices - e)) 
     conectado = (e == self.num_vertices - 1)
     return resultado, custo_total, conectado
+
+  def getHistorico(self):
+    return self.historico
 
   # Refazer isso de outra
   def contains(self, u ,v): 
