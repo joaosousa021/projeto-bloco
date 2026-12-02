@@ -1,6 +1,6 @@
 from pathlib import Path
-
-from kruskall import Kruskall
+from historico import Historico
+from kruskall import Grafo
 from relatorio import Relatorio
 from minheap import MinHeap
 from listavertice import HashVertice
@@ -22,9 +22,10 @@ for _ in resto:
 
 municipios_analisados, conexoes_disponiveis = primeira_linha.split()
 
-grafo = Kruskall(heap, listaVertice.vertices())
+grafo = Grafo(heap, listaVertice.vertices(), int(municipios_analisados))
 arestas_mst, custo_total_mst, situacao = grafo.kruskal()
 
+Historico(grafo.getHistorico()).salvar()
 
 relatorio = Relatorio(municipios_analisados, conexoes_disponiveis,arestas_mst, custo_total_mst, custo_total, situacao)
 
