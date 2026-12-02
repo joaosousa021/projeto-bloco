@@ -1,11 +1,11 @@
 import networkx as nx
 import matplotlib.pyplot as plt
-
-class Grafo:
-  def __init__(self):
-    self.grafo = []
-    self.vertices_map = {}
-    self.num_vertices = 0
+from minheap import MinHeap
+class Kruskall:
+  def __init__(self, heap: MinHeap, vertices):
+    self.heap = heap
+    self.vertices_map = {v: i for i, v in enumerate(vertices)}
+    self.num_vertices = len(vertices)
 
   def adicionar_aresta(self, u, v, w):
     if u == v:
@@ -40,20 +40,13 @@ class Grafo:
 
   def kruskal(self):
     resultado = []
-    i, e, custo_total = 0, 0, 0
-    inverso_map = {indice: letra for letra, indice in self.vertices_map.items()}
-    self.grafo = sorted(self.grafo, key=lambda item: item[0])
+    e, custo_total = 0, 0
+    pai = list(range(self.num_vertices))
+    rank = [0] * self.num_vertices
 
-    pai = []
-    rank = []
 
-    for no in range(self.num_vertices):
-      pai.append(no)
-      rank.append(0)
-
-    while e < self.num_vertices - 1:
-      w, u, v = self.grafo[i]
-      i += 1
+    while e < self.num_vertices - 1 and len(self.heap) > 0:
+      w, u, v = self.heap.extrair_min()
       x = self.find(pai, self.vertices_map[u])
       y = self.find(pai, self.vertices_map[v])
       if x != y:
@@ -61,8 +54,10 @@ class Grafo:
         resultado.append([w, u, v])
         custo_total += w
         self.union(pai, rank, x, y)
-    return resultado, custo_total, True
+    conectado = (e == self.num_vertices - 1)
+    return resultado, custo_total, conectado
 
+  # Refazer isso de outra
   def contains(self, u ,v): 
     for _, a, b in self.grafo:
       if(a == u and b == v) or (a == v and b == u):

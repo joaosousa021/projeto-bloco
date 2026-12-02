@@ -1,27 +1,32 @@
 from pathlib import Path
 
-from kruskall import Grafo
+from kruskall import Kruskall
 from relatorio import Relatorio
+from minheap import MinHeap
+from listavertice import HashVertice
 
 with open(Path(__file__).parent / "rede.txt", "r", encoding="utf-8") as arquivo:
     primeira_linha = arquivo.readline().strip()
     resto = arquivo.readlines()
 
-grafo = Grafo()
+listaVertice = HashVertice()
+heap = MinHeap()
 custo_total = 0
+
 for _ in resto:
     u, v, w = _.split(" ")
     w = int(w)
-    if grafo.adicionar_aresta(u, v, w):
+    if listaVertice.adicionar(u, v):
+        heap.inserir((w, u, v))
         custo_total += w
 
-municipios_analisados, conexoes_disponiveis = primeira_linha.split(" ")
+municipios_analisados, conexoes_disponiveis = primeira_linha.split()
 
-arestas_grafo_original = grafo.grafo.copy()
+grafo = Kruskall(heap, listaVertice.vertices())
 arestas_mst, custo_total_mst, situacao = grafo.kruskal()
+
+
 relatorio = Relatorio(municipios_analisados, conexoes_disponiveis,arestas_mst, custo_total_mst, custo_total, situacao)
 
 
 relatorio.exibir()
-
-# grafo.exibir_grafo(arestas_grafo_original, arestas_mst)
