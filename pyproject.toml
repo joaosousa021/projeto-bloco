@@ -1,9 +1,11 @@
 [project]
 name = "projeto-bloco"
 version = "0.1.0"
-description = "Add your description here"
+description = "Projeto de bloco: Questao 1 (Sentinela / Bloom Filter) e Questao 2 (Conecta Brasil / Kruskal)"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "matplotlib>=3.10",
     "mmh3==5.3.1",
+    "networkx>=3.4",
 ]

@@ -1,9 +1,13 @@
 import sys
 import time
+from pathlib import Path
 
 from banco import Banco
 from bloom_filter import BloomFilter
 from service import Service
+
+DADOS = Path(__file__).parent / "dados"
+
 n = 2000000
 p = 0.05
 if len(sys.argv) > 1:
@@ -12,25 +16,25 @@ if len(sys.argv) > 2:
     n = int(sys.argv[2])
 
 filtro = BloomFilter(n, p)
-banco = Banco("dados/historico.db")
+banco = Banco(str(DADOS / "historico.db"))
 service = Service(banco, filtro)
 
 inicio = time.time()
 
-arquivo = open("dados/historico.txt", encoding="utf-8")
+arquivo = open(DADOS / "historico.txt", encoding="utf-8")
 for linha in arquivo:
     filtro.add(linha.strip())
 arquivo.close()
 
-banco.carregar("dados/historico.txt")
+banco.carregar(DADOS / "historico.txt")
 
 consultas = 0
 dispensadas = 0
 encontrados = 0
 alarmes_falsos = 0
 
-entrada = open("dados/consultas.txt", encoding="utf-8")
-saida = open("dados/saida.txt", "w", encoding="utf-8")
+entrada = open(DADOS / "consultas.txt", encoding="utf-8")
+saida = open(DADOS / "saida.txt", "w", encoding="utf-8")
 
 for linha in entrada:
     id = linha.strip()
