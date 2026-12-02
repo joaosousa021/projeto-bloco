@@ -22,7 +22,7 @@ for _ in resto:
 
 municipios_analisados, conexoes_disponiveis = primeira_linha.split()
 
-grafo = Grafo(heap, listaVertice.vertices())
+grafo = Grafo(heap, listaVertice.vertices(), int(municipios_analisados))
 arestas_mst, custo_total_mst, situacao = grafo.kruskal()
 
 Historico(grafo.getHistorico()).salvar()

@@ -2,10 +2,10 @@ import networkx as nx
 import matplotlib.pyplot as plt
 from minheap import MinHeap
 class Grafo:
-  def __init__(self, heap: MinHeap, vertices):
+  def __init__(self, heap: MinHeap, vertices, total_municipios=None):
     self.heap = heap
     self.vertices_map = {v: i for i, v in enumerate(vertices)}
-    self.num_vertices = len(vertices)
+    self.num_vertices = total_municipios if total_municipios is not None else len(vertices)
     self.historico = []
 
   def adicionar_aresta(self, u, v, w):
