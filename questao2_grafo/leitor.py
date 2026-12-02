@@ -1,5 +1,5 @@
 from pathlib import Path
-
+from historico import Historico
 from kruskall import Kruskall
 from relatorio import Relatorio
 from minheap import MinHeap
@@ -25,6 +25,7 @@ municipios_analisados, conexoes_disponiveis = primeira_linha.split()
 grafo = Kruskall(heap, listaVertice.vertices())
 arestas_mst, custo_total_mst, situacao = grafo.kruskal()
 
+Historico(grafo.historico).salvar()
 
 relatorio = Relatorio(municipios_analisados, conexoes_disponiveis,arestas_mst, custo_total_mst, custo_total, situacao)
 

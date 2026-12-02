@@ -6,6 +6,7 @@ class Kruskall:
     self.heap = heap
     self.vertices_map = {v: i for i, v in enumerate(vertices)}
     self.num_vertices = len(vertices)
+    self.historico = []
 
   def adicionar_aresta(self, u, v, w):
     if u == v:
@@ -40,6 +41,7 @@ class Kruskall:
 
   def kruskal(self):
     resultado = []
+    self.historico = []
     e, custo_total = 0, 0
     pai = list(range(self.num_vertices))
     rank = [0] * self.num_vertices
@@ -54,6 +56,7 @@ class Kruskall:
         resultado.append([w, u, v])
         custo_total += w
         self.union(pai, rank, x, y)
+        self.historico.append((u, v, w, self.num_vertices - e)) 
     conectado = (e == self.num_vertices - 1)
     return resultado, custo_total, conectado
 
